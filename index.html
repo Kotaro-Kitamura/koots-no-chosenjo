@@ -209,7 +209,7 @@ const FAR=[]; {let fx=-10; while(fx<640){ const w=10+(rnd()*22|0); const um=fx>2
 const APTWIN=[]; for(let y=108;y<176;y+=12) for(let x=6;x<114;x+=14) APTWIN.push([x,y,rnd()<0.35]);
 const POLES=[160,300,460,590,720,845,985,1115];
 const KPOLES=[160,310,450,590,770,890,1020,1150];
-const DOORS=[{x:75,id:'station'},{x:130,id:'taxi'},{x:230,id:'chidori'},{x:380,id:'sakaba'},{x:525,id:'massage'},{x:655,id:'pachinko'},{x:780,id:'kaizo'},{x:1035,id:'jihanki'},{x:920,id:'tokiwa'},{x:592,id:'taiwan'},{x:BF_X,id:'takigi'},{x:445,id:'manja'},{x:845,id:'sleeper'}];
+const DOORS=[{x:75,id:'station'},{x:130,id:'taxi'},{x:230,id:'chidori'},{x:380,id:'sakaba'},{x:525,id:'massage'},{x:655,id:'pachinko'},{x:780,id:'kaizo'},{x:1035,id:'jihanki'},{x:920,id:'tokiwa'},{x:592,id:'taiwan'},{x:BF_X,id:'takigi'},{x:445,id:'manja'},{x:484,id:'tony'},{x:845,id:'sleeper'}];
 const KDOORS=[{x:75,id:'kstation'},{x:130,id:'taxi'},{x:235,id:'yutaka'},{x:380,id:'shanghai'},{x:520,id:'matsukaze'},{x:680,id:'gcastle'},{x:830,id:'zakkyo'},{x:955,id:'pachinko'},{x:1085,id:'ramen'},{x:1390,id:'bench'}];
 const TDOORS=[{x:75,id:'tstation'},{x:130,id:'taxi'},{x:235,id:'craft'},{x:405,id:'iwashi'},{x:555,id:'yakiniku'},{x:620,id:'charao'},{x:675,id:'choinomi'},{x:795,id:'nemurazu'},{x:860,id:'catch'},{x:915,id:'hirame'},{x:1035,id:'nigiriya'},{x:1095,id:'girls'},{x:1180,id:'arcade'}];
 const STAGES={juso:{w:1530,doors:DOORS},kyobashi:{w:1540,doors:KDOORS},tenma:{w:1300,doors:TDOORS}};
@@ -562,6 +562,7 @@ function enter(id){
   if(['chidori','sakaba','massage','yutaka','shanghai','matsukaze','ramen','craft','iwashi','yakiniku','choinomi','nemurazu','hirame','nigiriya'].includes(id)){ openShop(id); return; }
   if(id==='gcastle'){ enterGCastle(); return; }
   if(id==='manja'){ manjaTalk(); return; }
+  if(id==='tony'){ say(bag('tony',TONY)); return; }
   if(id==='taiwan'){ auntTalk(); return; }
   if(id==='tokiwa'){ enterTokiwa(); return; }
   if(id==='charao'){ charaoTalk(); return; }
@@ -621,6 +622,14 @@ function manjaTalk(){
     say(['マンジャは くーつの てのひらを じっと みつめた…'].concat(f),()=>{ S.genki=clamp(S.genki+5,0,100); });
   },1);
 }
+const TONY=[
+  ['しょうべんこぞうの どうぞう「みかえり トニーくん」だ。','…うしろむきの まま ちょっとだけ こっちを ふりかえっている。'],
+  ['トニーくんと めが あった。','…さきに めを そらしたのは くーつ だった。'],
+  ['トニーくんは きょうも ふりかえっている。','くーつも じぶんの じんせいを ふりかえってみた。','…だいたい しゃべっていた。'],
+  ['トニーくんの しせんの さきを みた。','…マンジャさんだ。 てそうを みてほしいのかも しれない。'],
+  ['マンジャ「トニーくんの てそうも みましたよ」','マンジャ「…つるつる でした」'],
+  ['トニーくんに「まいど!」と いってみた。','…へんじは ない。 でも えがおは かんぺきだ。','えいぎょうマンとして ちょっと くやしい。']
+];
 const SLEEPER=[
   ['おっさんが みちばたで ねている。','おっさん「…むにゃ… もう のめまへん…」'],
   ['おっさん「…ムンバイ… カレー… むにゃむにゃ…」','…ねごとだ。'],
@@ -1211,7 +1220,7 @@ function drawStreet(actors){
   const gEnd=JRX-cam;
   if(gEnd>0){ const gw=Math.min(W,gEnd); ctx.fillStyle='#5c5c64'; ctx.fillRect(0,190,gw,16); ctx.fillStyle='#8c8c94'; ctx.fillRect(0,190,gw,1); ctx.fillStyle='#44444c'; for(let wx=Math.floor(cam/16)*16;wx<Math.min(cam+W,JRX);wx+=16) ctx.fillRect(wx-cam,191,1,15); ctx.fillStyle='#26242c'; ctx.fillRect(0,206,gw,18); ctx.fillStyle='#b8a000'; for(let wx=Math.floor(cam/32)*32;wx<Math.min(cam+W,JRX);wx+=32) ctx.fillRect(wx-cam,214,Math.min(12,JRX-wx),2); }
   if(gEnd<W){ const gx=Math.max(0,gEnd); ctx.fillStyle='#0c4a0c'; ctx.fillRect(gx,186,W-gx,38); ctx.fillStyle='#6c5c3c'; ctx.fillRect(gx,190,W-gx,6); ctx.fillStyle='#1c7c1c'; for(let wx=Math.max(JRX,Math.floor(cam/12)*12);wx<cam+W;wx+=12) ctx.fillRect(wx-cam,200+(wx%7),2,2); }
-  drawTaxi(130-cam); drawManja(445-cam); drawSleeper(845-cam); drawAunt(592-cam);
+  drawTaxi(130-cam); drawManja(445-cam); drawTony(484-cam); drawSleeper(845-cam); drawAunt(592-cam);
   const sg=1170-cam; if(sg>-20&&sg<W+20){ ctx.fillStyle='#503000'; ctx.fillRect(sg,166,2,24); ctx.fillStyle='#f0e8d0'; ctx.fillRect(sg-17,158,36,11); txt('よどがわ',sg+1,163,'#1c1c1c',8); }
   const fx=BF_X-cam; if(fx>-40&&fx<W+40){
     if(S.bonfire){ pcircle(fx,182,24,'rgba(252,160,68,0.10)'); pcircle(fx,182,14,'rgba(252,160,68,0.14)'); }
@@ -1331,6 +1340,11 @@ function drawManja(sx){ if(sx<-50||sx>W+50)return;
   drawBike(sx-22);
   const pal={H:'#1c1c1c',S:'#c88450',K:'#3c2410',B:'#d800cc',G:'#f8b800'}; const top=GROUND-22;
   drawRows(MANJA,pal,sx-6,top,false); drawRows(MANJA_LEGS,pal,sx-6,top+14,false); ctx.fillStyle='#d82800'; ctx.fillRect(sx,top+3,1,1);
+}
+const TONY_ROWS=["....HHHHH...","..HHLLHHHH..",".HHLHHHHHHH.",".HHHHHHHSSS.",".HHHHHHSSSSS",".HHHSHSSKSKS",".HHHSSSSSSLS","..HHHHSKSSK.","...HHHSSKK..","....SSSSS...","..RRRRRRRR..",".RRRRRRRRRR.","RRRRWWWWRRRR","SRRRWRRWRRRS","SSRRWWWWRRSS","..RRRRRRRR..","..WRWRWRWR..","...SS..SS...","...SL..SL...","..SSS..SSS.."];
+function drawTony(sx){ if(sx<-20||sx>W+20)return; const g=GROUND;
+  ctx.fillStyle='#8c4430'; ctx.fillRect(sx-11,g-9,22,9); ctx.fillStyle='#d8c8a8'; ctx.fillRect(sx-12,g-10,24,2); ctx.fillRect(sx-11,g-5,22,1); for(const [x,y] of [[-5,-8],[3,-8],[-8,-4],[0,-4],[7,-4]]) ctx.fillRect(sx+x,g+y,1,y===-8?3:4);
+  drawRows(TONY_ROWS,{H:'#782c18',S:'#a84828',L:'#f0b898',K:'#380c04',R:'#1c4ca8',W:'#fcfcfc'},sx-6,g-30,true);
 }
 function drawSleeper(sx){ if(sx<-40||sx>W+40)return; const y=GROUND-6;
   ctx.fillStyle='#ac7c00'; ctx.fillRect(sx-16,y+2,36,4);
