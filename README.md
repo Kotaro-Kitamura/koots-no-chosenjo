@@ -7,7 +7,9 @@
 
 ## あそびかた
 
-`index.html` をブラウザで開くだけで遊べます（スマホ対応）。
+**▶ https://kotaro-kitamura.github.io/koots-no-chosenjo/ で遊べます（スマホ対応）**
+
+`index.html` をブラウザで直接開いても遊べます。
 
 | 操作 | コントローラー | キーボード |
 | --- | --- | --- |
