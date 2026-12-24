@@ -241,7 +241,7 @@ function bag(key,arr){ let b=BAGS[key]; if(!b||!b.q.length){ const last=b?b.last
 /* ---------- state ---------- */
 let S,P,NPC; let lastInput=0;
 function reset(){
-  S={scene:'title',t:0,money:10000,genki:70,yoi:0,shinyo:50,hair:'normal',fireT:0,regrow:0,bonfire:false,waitT:0,cam:0,callT:45*60,play:0,fade:0,blackout:false,bubble:0,shop:null,chidoriDrinks:0,overT:0,pachi:0,battleWon:false,auntT:-99999,auntShout:0,ossan:0,manja:0,sleeper:0,oba:0,totonoi:0,sauStep:0,sauSets:0,benchT:0};
+  S={scene:'title',t:0,money:10000,genki:70,yoi:0,shinyo:50,hair:'normal',fireT:0,regrow:0,bonfire:false,waitT:0,cam:0,callT:45*60,play:0,fade:0,blackout:false,bubble:0,shop:null,chidoriDrinks:0,overT:0,pachi:0,battleWon:false,auntT:-99999,auntShout:0,ossan:0,manja:0,sleeper:0,oba:0,totonoi:0,sauStep:0,sauSets:0,benchT:0,drank:false};
   P={x:70,dir:1,moving:false};
   NPC={x:430,dir:-1,t:0,hic:0,talk:0};
   D.items=[]; D.cur=null;
@@ -669,7 +669,9 @@ function phoneCall(){ const iss=bag('issue',ISSUES), who=pk(CLIENTS); sfx('phone
   say(['プルルルル… プルルルル…',who+'から でんわだ!'],()=>{
     ask(who+'「'+iss.q+'」',['すぐ たいおうする','あとで かけなおす','でない'],i=>{
       if(i===0){
-        if(S.yoi>=40){ S.shinyo=clamp(S.shinyo-5,0,100); S.genki=clamp(S.genki-5,0,100); sfx('sel'); say(['くーつ「すみません きょうは しごとを おえて もう のんでしまってて…」','くーつ「ほんばんは しらふで さわるのが ルールなんです。 あさいちで たいおうします!」',who+pk(['「…まあ しゃあないですね」','「わかりました! あした おねがいします!」','「そういう とこ しんよう できますわ」']),'…ただしい はんだんだ。']); }
+        if(S.drank){ sfx('sel'); const out=['くーつ「すみません きょうは しごとを おえて もう のんでしまってて…」','くーつ「ほんばんは しらふで さわるのが ルールなんです。 あさいちで たいおうします!」',who+pk(['「…まあ しゃあないですね」','「わかりました! あした おねがいします!」','「そういう とこ しんよう できますわ」']),'…ただしい はんだんだ。'];
+          if(S.money<3000){ S.money+=5000; out.push('スマホを みると せんげつぶんの ほしゅりょうが ふりこまれていた。 (+5000えん)'); }
+          say(out); }
         else { S.money+=15000; S.shinyo=clamp(S.shinyo+10,0,100); S.genki=clamp(S.genki-15,0,100); sfx('buy'); say([iss.fix,who+pk(THANKS),'ほしゅけいやくが 1けん ふえた! (+15000えん)','しんようが あがった。']); }
       } else if(i===1){ S.shinyo=clamp(S.shinyo-8,0,100); say([who+pk(['「…わかりました」','「なるべく はやめに おねがいします…」','「え… あ はい…」']),'こえが つめたい。']); }
       else { S.shinyo=clamp(S.shinyo-15,0,100); say(['るすでんに メッセージが はいった。','しんようが さがった…']); }
@@ -1074,6 +1076,7 @@ addEventListener('keydown',e=>{ if(e.code==='KeyP'&&!shotOpen){ openShot(); } el
 function update(){
   if(shotOpen) return;
   S.t++;
+  if(S.yoi>0) S.drank=true; // 1ぱいでも のんだら その よるは しごとを うけない（よいが さめても もどさない）
   if(D.cur){ const full=D.cur.lines[D.cur.idx]; if(D.shown<full.length){ const prev=Math.floor(D.shown); D.shown=Math.min(full.length,D.shown+0.75); if(Math.floor(D.shown)!==prev&&prev%2===0) sfx('blip'); } }
   if(S.fade>0)S.fade--;
   if(S.bubble>0)S.bubble--;
