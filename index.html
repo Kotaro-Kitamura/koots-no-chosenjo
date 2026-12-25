@@ -1127,9 +1127,10 @@ function update(){
 
   if(S.t%300===0) S.genki--;
   if(S.t%180===0&&S.yoi>0) S.yoi--;
-  if(S.hair==='fire'){ S.fireT--; if(S.fireT<=0){ S.hair='normal'; say(['あたまの ひが きえた。 こげくさい。']); } }
-  if(S.totonoi>0){ S.totonoi--; if(S.totonoi===0) say(['…ととのいが きれた。 ふつうの ひとに もどった。']); }
-  if(S.hair==='bald'){ S.regrow--; if(S.regrow<=0){ S.hair='normal'; say(['かみが はえてきた。 ふさふさ。']); } }
+  const note=l=>{ if(S.waitT<=0) say(l); }; // たきびを まっている あいだは メッセージで じゃましない
+  if(S.hair==='fire'){ S.fireT--; if(S.fireT<=0){ S.hair='normal'; note(['あたまの ひが きえた。 こげくさい。']); } }
+  if(S.totonoi>0){ S.totonoi--; if(S.totonoi===0) note(['…ととのいが きれた。 ふつうの ひとに もどった。']); }
+  if(S.hair==='bald'){ S.regrow--; if(S.regrow<=0){ S.hair='normal'; note(['かみが はえてきた。 ふさふさ。']); } }
 
   if(S.genki<=0) gameOver('genki');
   else if(S.shinyo<=0) gameOver('shinyo');
